@@ -1,0 +1,3 @@
+# Evaluation set
+
+`questions.json` contains 50 original questions with concept keywords, including held-out terms absent from `terms.json`. It is an **author-created draft benchmark**, not a certified external dataset. Keywords are a transparent weak proxy, not a substitute for human assessment of correctness. The benchmark runner does not fabricate results; it records errors and raw outputs. Use the manual review template to score factual correctness (0–10), evidence support (0–10), readability (0–10), example usefulness (0–10) and whether hallucinations appear. Evaluate baseline, RAG and full pipeline on the **same questions**, recording latency and memory.
