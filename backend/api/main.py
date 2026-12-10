@@ -45,3 +45,5 @@ async def languages():
     return {'languages': LANGUAGES}
 
 app.include_router(health.router)
+from backend.api.routes import auth
+app.include_router(auth.router)
