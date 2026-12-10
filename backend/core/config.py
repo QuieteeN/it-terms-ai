@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = 'sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2'
     RAG_TOP_K: int = 5
     HEALTH_REQUIRE_ALL: bool = False
+    CACHE_ENABLED: bool = False
 
     @property
     def cors_origins_list(self) -> list[str]:

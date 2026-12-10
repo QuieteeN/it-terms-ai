@@ -47,3 +47,7 @@ async def languages():
 app.include_router(health.router)
 from backend.api.routes import auth
 app.include_router(auth.router)
+from backend.api.routes import explain, terms, admin
+app.include_router(explain.router)
+app.include_router(terms.router)
+app.include_router(admin.router)
