@@ -33,3 +33,33 @@ async def test_supervisor_preserves_on_critic_failure():
     supervisor.critic.process=AsyncMock(return_value=Critique(None,['LLM down'],True))
     result=await supervisor.process('Docker','draft','context')
     assert result.final=='draft' and result.critic_failed
+
+
+@pytest.mark.asyncio
+async def test_validator_detects_duplicate_and_empty_example():
+    text = (
+        "Определение: HTTP — протокол обмена данными "
+        "между браузером и веб-сервером. "
+        "Пример: браузер запрашивает страницу.\n\n"
+        "Пример:"
+    )
+
+    result = await Validator().process("HTTP", text)
+
+    assert not result.passed
+    assert any("повторяется" in issue for issue in result.issues)
+    assert any("пустой" in issue for issue in result.issues)
+
+
+@pytest.mark.asyncio
+async def test_validator_detects_copied_prompt_instruction():
+    text = (
+        "Определение (2–4 предложения). "
+        "API — интерфейс взаимодействия программ. "
+        "Пример: приложение погоды получает прогноз через API."
+    )
+
+    result = await Validator().process("API", text)
+
+    assert not result.passed
+    assert any("инструкция" in issue for issue in result.issues)
