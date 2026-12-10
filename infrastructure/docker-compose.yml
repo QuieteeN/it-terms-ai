@@ -1,0 +1,44 @@
+name: it-terms-ai
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: it_terms
+      POSTGRES_USER: it_terms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-local-dev}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U it_terms -d it_terms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  app:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://it_terms:${POSTGRES_PASSWORD:-change-me-local-dev}@db:5432/it_terms
+      OLLAMA_HOST: host.docker.internal
+      QDRANT_HOST: qdrant
+      REDIS_URL: redis://redis:6379/0
+      RAG_USE_VECTORS: 'false'
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD','python','-c','import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/healthz",timeout=3)']
+      interval: 20s
+      timeout: 5s
+      retries: 4
+    restart: unless-stopped
+volumes:
+  postgres_data:
