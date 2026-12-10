@@ -71,7 +71,25 @@ services:
         required: false
     environment: {REDIS_URL: 'redis://redis:6379/0'}
     depends_on: {redis: {condition: service_healthy}}
+  nginx:
+    image: nginx:1.27-alpine
+    profiles: [proxy]
+    ports: ['127.0.0.1:8080:80']
+    volumes: ['../infrastructure/nginx.conf:/etc/nginx/conf.d/default.conf:ro']
+    depends_on: {app: {condition: service_healthy}}
+  ollama:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    volumes: [ollama_data:/root/.ollama]
+    ports: ['127.0.0.1:11435:11434']
+    restart: unless-stopped
+  ollama-init:
+    image: ollama/ollama:latest
+    profiles: [ai]
+    entrypoint: ['/bin/sh','-c','OLLAMA_HOST=http://ollama:11434 ollama pull qwen2.5:3b']
+    depends_on: [ollama]
 volumes:
   postgres_data:
   qdrant_data:
   redis_data:
+  ollama_data:

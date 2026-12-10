@@ -54,3 +54,5 @@ app.include_router(admin.router)
 
 from backend.api.routes import hitl
 app.include_router(hitl.router)
+from backend.api.routes import retrieval_debug
+app.include_router(retrieval_debug.router)
