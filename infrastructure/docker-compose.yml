@@ -23,7 +23,7 @@ services:
       OLLAMA_HOST: host.docker.internal
       QDRANT_HOST: qdrant
       REDIS_URL: redis://redis:6379/0
-      RAG_USE_VECTORS: 'false'
+      RAG_USE_VECTORS: 'true'
     extra_hosts: [host.docker.internal:host-gateway]
     ports: ['127.0.0.1:8000:8000']
     depends_on: {db: {condition: service_healthy}}

@@ -37,4 +37,9 @@ if run:
     with st.spinner('Модель отвечает на CPU; полный режим делает несколько вызовов...'):
         try: show_result(api_request('POST','/explain',json_data={'term':term,'mode':mode}))
         except Exception as exc: st.error(str(exc))
-st.info('Остальные 8 страниц доступны через левое меню. По умолчанию эмбеддинги отключены, чтобы не перегружать ноутбук.')
+
+st.info(
+    'Остальные 8 страниц доступны через левое меню. '
+    'В текущей Docker-конфигурации включён гибридный поиск: '
+    'BM25 + эмбеддинги Sentence Transformers + Qdrant + RRF.'
+)
