@@ -51,3 +51,6 @@ from backend.api.routes import explain, terms, admin
 app.include_router(explain.router)
 app.include_router(terms.router)
 app.include_router(admin.router)
+
+from backend.api.routes import hitl
+app.include_router(hitl.router)

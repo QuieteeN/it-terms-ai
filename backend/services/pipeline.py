@@ -7,7 +7,8 @@ from backend.agents.supervisor import Supervisor
 from backend.agents.validator import Validator
 from backend.core.config import get_settings
 from backend.core.constants import CRITIC_PASS_THRESHOLD
-from backend.db.models import Generation, Review
+from backend.db.models import Generation
+from backend.hitl.active_learning import ActiveLearningManager
 from backend.retrieval.hybrid_retriever import hybrid_search,format_context
 from backend.services.llm_service import generate_text
 from backend.data.cache import cache_key,cache_get,cache_set
@@ -56,9 +57,7 @@ async def explain_term(term: str, mode: str, db: AsyncSession, *, question: str 
         await db.flush()
         response['generation_id']=row.id
         if mode=='full' and settings.ACTIVE_LEARNING_ENABLED and (critic_failed or score is None or score < CRITIC_PASS_THRESHOLD or not validation_passed):
-            review=Review(generation_id=row.id,status='pending')
-            db.add(review)
-            await db.flush()
+            review=await ActiveLearningManager.add_uncertain_example(db,row)
             response['review_id']=review.id
         await db.commit()
     elif mode=='baseline' and settings.CACHE_ENABLED:
