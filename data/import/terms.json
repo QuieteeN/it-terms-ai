@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "api",
+    "name": "API",
+    "definition": "API — программный интерфейс, позволяющий приложениям обмениваться запросами и данными.",
+    "example": "Пример: сайт погоды обращается к API за прогнозом.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "http",
+    "name": "HTTP",
+    "definition": "HTTP — протокол обмена запросами и ответами между клиентом и веб-сервером.",
+    "example": "Пример: браузер запрашивает страницу через GET.",
+    "tags": "web",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  },
+  {
+    "slug": "https",
+    "name": "HTTPS",
+    "definition": "HTTPS — HTTP поверх защищённого соединения TLS; он шифрует передаваемые данные.",
+    "example": "Пример: вход в интернет-банк через адрес https.",
+    "tags": "security",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"
+  },
+  {
+    "slug": "url",
+    "name": "URL",
+    "definition": "URL — адрес ресурса, включающий схему доступа и местоположение ресурса.",
+    "example": "Пример: https://example.com/docs.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "dns",
+    "name": "DNS",
+    "definition": "DNS преобразует доменные имена в нужные сетевые записи, в том числе IP-адреса.",
+    "example": "Пример: браузер получает IP для example.com.",
+    "tags": "network",
+    "source_url": ""
+  },
+  {
+    "slug": "ip",
+    "name": "IP",
+    "definition": "IP-адрес — логический адрес сетевого интерфейса в IP-сети.",
+    "example": "Пример: компьютер в локальной сети имеет адрес 192.168.1.5.",
+    "tags": "network",
+    "source_url": ""
+  },
+  {
+    "slug": "tcp",
+    "name": "TCP",
+    "definition": "TCP — транспортный протокол с установлением соединения и надёжной упорядоченной доставкой байтов.",
+    "example": "Пример: загрузка страницы через HTTP/1.1 обычно использует TCP.",
+    "tags": "network",
+    "source_url": ""
+  },
+  {
+    "slug": "udp",
+    "name": "UDP",
+    "definition": "UDP — транспортный протокол дейтаграмм без гарантии доставки и порядка.",
+    "example": "Пример: многие DNS-запросы используют UDP.",
+    "tags": "network",
+    "source_url": ""
+  },
+  {
+    "slug": "tls",
+    "name": "TLS",
+    "definition": "TLS — протокол защиты соединения с шифрованием и проверкой подлинности узла.",
+    "example": "Пример: TLS защищает соединение браузера с сайтом.",
+    "tags": "security",
+    "source_url": ""
+  },
+  {
+    "slug": "rest",
+    "name": "REST",
+    "definition": "REST — архитектурный стиль API на базе ресурсов и стандартных операций HTTP.",
+    "example": "Пример: GET /users/5 получает пользователя.",
+    "tags": "backend",
+    "source_url": "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+  },
+  {
+    "slug": "json",
+    "name": "JSON",
+    "definition": "JSON — текстовый формат представления структурированных данных с объектами и массивами.",
+    "example": "Пример: сервер отвечает {\"ok\": true}.",
+    "tags": "data",
+    "source_url": "https://www.json.org/json-en.html"
+  },
+  {
+    "slug": "xml",
+    "name": "XML",
+    "definition": "XML — текстовый язык разметки для структурированных документов и обмена данными.",
+    "example": "Пример: обмен данными через XML-документ.",
+    "tags": "data",
+    "source_url": ""
+  },
+  {
+    "slug": "csv",
+    "name": "CSV",
+    "definition": "CSV — табличный формат с разделителями между значениями полей.",
+    "example": "Пример: список товаров экспортируется как CSV.",
+    "tags": "data",
+    "source_url": ""
+  },
+  {
+    "slug": "sql",
+    "name": "SQL",
+    "definition": "SQL — язык запросов к реляционным базам данных.",
+    "example": "Пример: SELECT name FROM users.",
+    "tags": "database",
+    "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+  },
+  {
+    "slug": "sqlite",
+    "name": "SQLite",
+    "definition": "SQLite — встроенная реляционная база данных, сохраняющая данные в файле.",
+    "example": "Пример: небольшое приложение хранит настройки в SQLite.",
+    "tags": "database",
+    "source_url": "https://www.sqlite.org/docs.html"
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "definition": "PostgreSQL — серверная реляционная СУБД с транзакциями и расширяемыми типами данных.",
+    "example": "Пример: API сохраняет пользователей в PostgreSQL.",
+    "tags": "database",
+    "source_url": "https://www.postgresql.org/docs/"
+  },
+  {
+    "slug": "orm",
+    "name": "ORM",
+    "definition": "ORM сопоставляет объекты приложения с таблицами и строками базы данных.",
+    "example": "Пример: SQLAlchemy сохраняет объект User в таблицу users.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "tranzaktsiya",
+    "name": "Транзакция",
+    "definition": "Транзакция объединяет операции с базой данных в атомарную единицу работы.",
+    "example": "Пример: списание и зачисление денег выполняются вместе.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "indeks-bd",
+    "name": "Индекс БД",
+    "definition": "Индекс ускоряет поиск по столбцам ценой дополнительного места и работы при записи.",
+    "example": "Пример: индекс email ускоряет поиск пользователя.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "pervichnyy-klyuch",
+    "name": "Первичный ключ",
+    "definition": "Первичный ключ однозначно идентифицирует каждую запись таблицы.",
+    "example": "Пример: id пользователя хранит уникальное число.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "vneshniy-klyuch",
+    "name": "Внешний ключ",
+    "definition": "Внешний ключ связывает запись одной таблицы с ключом другой и поддерживает целостность ссылок.",
+    "example": "Пример: order.user_id указывает на users.id.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "migratsiya-bd",
+    "name": "Миграция БД",
+    "definition": "Миграция базы данных описывает контролируемое изменение структуры или данных.",
+    "example": "Пример: добавление столбца phone через Alembic.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "kesh",
+    "name": "Кэш",
+    "definition": "Кэш хранит результаты дорогостоящих операций для ускорения повторного доступа.",
+    "example": "Пример: ответ API на частый запрос сохраняют в Redis.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "redis",
+    "name": "Redis",
+    "definition": "Redis — быстрое хранилище данных в памяти, используемое для кэша и очередей.",
+    "example": "Пример: Redis выступает брокером сообщений для Celery.",
+    "tags": "backend",
+    "source_url": "https://redis.io/docs/latest/"
+  },
+  {
+    "slug": "celery",
+    "name": "Celery",
+    "definition": "Celery — система распределённого выполнения фоновых задач в Python.",
+    "example": "Пример: импорт базы знаний запускают в фоне.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "ochered",
+    "name": "Очередь",
+    "definition": "Очередь задач позволяет отложить работу и выполнить её отдельным обработчиком.",
+    "example": "Пример: фоновый воркер обрабатывает заявку после ответа API.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "definition": "Docker запускает приложения в изолированных контейнерах с управляемыми зависимостями.",
+    "example": "Пример: PostgreSQL запускается из Docker-образа.",
+    "tags": "devops",
+    "source_url": "https://docs.docker.com/get-started/"
+  },
+  {
+    "slug": "konteyner",
+    "name": "Контейнер",
+    "definition": "Контейнер — изолированный процесс с файловой системой и настройками окружения.",
+    "example": "Пример: API и Postgres работают в разных контейнерах.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "docker-compose",
+    "name": "Docker Compose",
+    "definition": "Docker Compose описывает и запускает набор связанных контейнерных сервисов.",
+    "example": "Пример: команда docker compose up запускает API и БД.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "obraz-docker",
+    "name": "Образ Docker",
+    "definition": "Образ Docker — шаблон файловой системы и метаданных для создания контейнера.",
+    "example": "Пример: python:3.12-slim используется как базовый образ.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "git",
+    "name": "Git",
+    "definition": "Git — распределённая система контроля версий исходного кода.",
+    "example": "Пример: разработчик создаёт коммит с изменениями.",
+    "tags": "devops",
+    "source_url": "https://git-scm.com/docs"
+  },
+  {
+    "slug": "github",
+    "name": "GitHub",
+    "definition": "GitHub — платформа хранения Git-репозиториев и совместной разработки.",
+    "example": "Пример: pull request предлагает изменения в основную ветку.",
+    "tags": "devops",
+    "source_url": "https://docs.github.com/"
+  },
+  {
+    "slug": "kommit",
+    "name": "Коммит",
+    "definition": "Коммит фиксирует снимок изменений в истории Git.",
+    "example": "Пример: после прохождения тестов создают commit.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "vetka-git",
+    "name": "Ветка Git",
+    "definition": "Ветка — именованная линия разработки внутри репозитория Git.",
+    "example": "Пример: week-3 отделяет изменения работы с БД.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "ci",
+    "name": "CI",
+    "definition": "Непрерывная интеграция автоматически проверяет изменения при их отправке.",
+    "example": "Пример: GitHub Actions запускает тесты на push.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "cd",
+    "name": "CD",
+    "definition": "Непрерывная доставка или развёртывание автоматизирует подготовку и выпуск изменений.",
+    "example": "Пример: успешный релиз разворачивается на сервере.",
+    "tags": "devops",
+    "source_url": ""
+  },
+  {
+    "slug": "linux",
+    "name": "Linux",
+    "definition": "Linux — семейство операционных систем на основе ядра Linux.",
+    "example": "Пример: сервер приложения запускается на Ubuntu.",
+    "tags": "os",
+    "source_url": ""
+  },
+  {
+    "slug": "terminal",
+    "name": "Терминал",
+    "definition": "Терминал — интерфейс ввода команд операционной системе.",
+    "example": "Пример: команда python --version выводит версию Python.",
+    "tags": "os",
+    "source_url": ""
+  },
+  {
+    "slug": "peremennaya-okruzheniya",
+    "name": "Переменная окружения",
+    "definition": "Переменная окружения — значение, которое процесс получает от операционной системы.",
+    "example": "Пример: DATABASE_URL указывает адрес БД.",
+    "tags": "os",
+    "source_url": ""
+  },
+  {
+    "slug": "protsess",
+    "name": "Процесс",
+    "definition": "Процесс — экземпляр выполняющейся программы с собственными ресурсами.",
+    "example": "Пример: процесс Uvicorn принимает HTTP-запросы.",
+    "tags": "os",
+    "source_url": ""
+  },
+  {
+    "slug": "potok",
+    "name": "Поток",
+    "definition": "Поток исполнения — последовательность инструкций внутри процесса, разделяющая память процесса.",
+    "example": "Пример: веб-сервер обрабатывает часть задач в потоках.",
+    "tags": "os",
+    "source_url": ""
+  },
+  {
+    "slug": "asinkhronnost",
+    "name": "Асинхронность",
+    "definition": "Асинхронная программа может ожидать ввода-вывода, не блокируя всё исполнение.",
+    "example": "Пример: FastAPI ожидает запрос к БД через await.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "coroutine",
+    "name": "Coroutine",
+    "definition": "Корутина — вычисление, которое может приостанавливаться и возобновляться в event loop.",
+    "example": "Пример: async def fetch(): выполняет запрос.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "event-loop",
+    "name": "Event Loop",
+    "definition": "Цикл событий планирует исполнение асинхронных задач и обработку событий.",
+    "example": "Пример: asyncio запускает корутины.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "fastapi",
+    "name": "FastAPI",
+    "definition": "FastAPI — Python-фреймворк для создания API с валидацией через аннотации типов.",
+    "example": "Пример: @app.get('/healthz') создаёт маршрут.",
+    "tags": "python",
+    "source_url": "https://fastapi.tiangolo.com/"
+  },
+  {
+    "slug": "uvicorn",
+    "name": "Uvicorn",
+    "definition": "Uvicorn — ASGI-сервер, запускающий Python веб-приложение.",
+    "example": "Пример: uvicorn backend.api.main:app запускает FastAPI.",
+    "tags": "python",
+    "source_url": "https://www.uvicorn.org/"
+  },
+  {
+    "slug": "pydantic",
+    "name": "Pydantic",
+    "definition": "Pydantic проверяет и преобразует данные по описанной Python-схеме.",
+    "example": "Пример: поле email валидируется до обработки запроса.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "poetry",
+    "name": "Poetry",
+    "definition": "Poetry управляет Python-зависимостями, версиями и виртуальным окружением.",
+    "example": "Пример: poetry install воспроизводит зависимости из lock-файла.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "pytest",
+    "name": "Pytest",
+    "definition": "Pytest — фреймворк запуска автоматических тестов Python.",
+    "example": "Пример: pytest tests/ показывает упавшие проверки.",
+    "tags": "python",
+    "source_url": ""
+  },
+  {
+    "slug": "unit-test",
+    "name": "Unit-тест",
+    "definition": "Модульный тест проверяет отдельную небольшую функцию или класс.",
+    "example": "Пример: тест проверяет правила Validator.",
+    "tags": "testing",
+    "source_url": ""
+  },
+  {
+    "slug": "integratsionnyy-test",
+    "name": "Интеграционный тест",
+    "definition": "Интеграционный тест проверяет совместную работу нескольких компонентов.",
+    "example": "Пример: TestClient проверяет маршрут FastAPI.",
+    "tags": "testing",
+    "source_url": ""
+  },
+  {
+    "slug": "mock",
+    "name": "Mock",
+    "definition": "Mock — тестовая замена зависимости, позволяющая контролировать её ответы.",
+    "example": "Пример: ответ Ollama подменяют фиксированным JSON.",
+    "tags": "testing",
+    "source_url": ""
+  },
+  {
+    "slug": "logirovanie",
+    "name": "Логирование",
+    "definition": "Логирование сохраняет события и ошибки работы приложения.",
+    "example": "Пример: ошибка запроса записывается в logs/errors.log.",
+    "tags": "testing",
+    "source_url": ""
+  },
+  {
+    "slug": "rotatsiya-logov",
+    "name": "Ротация логов",
+    "definition": "Ротация логов ограничивает размер журналов путём смены текущего файла.",
+    "example": "Пример: после 10 МБ начинается новый файл.",
+    "tags": "testing",
+    "source_url": ""
+  },
+  {
+    "slug": "jwt",
+    "name": "JWT",
+    "definition": "JWT — формат подписанных утверждений, часто используемый для токенов доступа.",
+    "example": "Пример: API проверяет подпись токена пользователя.",
+    "tags": "security",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc7519"
+  },
+  {
+    "slug": "kheshirovanie",
+    "name": "Хеширование",
+    "definition": "Криптографическое хеширование преобразует данные в фиксированный отпечаток, а пароли хешируют с солью.",
+    "example": "Пример: сервер хранит bcrypt-хеш вместо пароля.",
+    "tags": "security",
+    "source_url": ""
+  },
+  {
+    "slug": "avtorizatsiya",
+    "name": "Авторизация",
+    "definition": "Авторизация определяет, какие действия разрешены пользователю.",
+    "example": "Пример: только editor подтверждает HITL-исправления.",
+    "tags": "security",
+    "source_url": ""
+  },
+  {
+    "slug": "autentifikatsiya",
+    "name": "Аутентификация",
+    "definition": "Аутентификация подтверждает, кем является пользователь.",
+    "example": "Пример: пользователь входит по email и паролю.",
+    "tags": "security",
+    "source_url": ""
+  },
+  {
+    "slug": "cors",
+    "name": "CORS",
+    "definition": "CORS — механизм браузера, ограничивающий чтение ответов чужих источников.",
+    "example": "Пример: фронтенд получает разрешение обращаться к API.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "middleware",
+    "name": "Middleware",
+    "definition": "Middleware — промежуточный обработчик HTTP-запроса и ответа.",
+    "example": "Пример: CORS middleware добавляет необходимые заголовки.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "http-404",
+    "name": "HTTP 404",
+    "definition": "HTTP 404 означает, что запрошенный ресурс не найден.",
+    "example": "Пример: неизвестный идентификатор термина возвращает 404.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "http-503",
+    "name": "HTTP 503",
+    "definition": "HTTP 503 сообщает, что сервис временно недоступен.",
+    "example": "Пример: API сообщает 503 при падении базы данных.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "llm",
+    "name": "LLM",
+    "definition": "Большая языковая модель генерирует текст на основе входного контекста и обученных закономерностей.",
+    "example": "Пример: Qwen объясняет термин Docker на русском.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "token",
+    "name": "Токен",
+    "definition": "Токен — единица представления текста для языковой модели.",
+    "example": "Пример: длинное предложение разбивается токенизатором.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "tokenizatsiya",
+    "name": "Токенизация",
+    "definition": "Токенизация разбивает текст на части, используемые моделью как входные единицы.",
+    "example": "Пример: токенизатор кодирует запрос числами.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "prompt",
+    "name": "Промпт",
+    "definition": "Промпт — инструкция и контекст, передаваемые языковой модели.",
+    "example": "Пример: запрос просит объяснить REST с примером.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "temperatura-llm",
+    "name": "Температура LLM",
+    "definition": "Температура влияет на случайность выбора следующего токена модели.",
+    "example": "Пример: низкая температура делает ответ устойчивее.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "embedding",
+    "name": "Эмбеддинг",
+    "definition": "Эмбеддинг — числовой вектор, представляющий свойства текста для поиска по смыслу.",
+    "example": "Пример: похожие определения имеют близкие векторы.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "kosinusnaya-blizost",
+    "name": "Косинусная близость",
+    "definition": "Косинусная близость измеряет угол между векторами для оценки сходства.",
+    "example": "Пример: вектор запроса сравнивают с вектором определения.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "semanticheskiy-poisk",
+    "name": "Семантический поиск",
+    "definition": "Семантический поиск находит документы по смысловой близости, а не только совпадению слов.",
+    "example": "Пример: вопрос о виртуализации находит запись о контейнерах.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "bm25",
+    "name": "BM25",
+    "definition": "BM25 — метод ранжирования документов по совпадению и весам слов запроса.",
+    "example": "Пример: поиск по 'SQL index' возвращает статью об индексе.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "rag",
+    "name": "RAG",
+    "definition": "RAG сочетает поиск информации и генерацию ответа по найденному контексту.",
+    "example": "Пример: LLM опирается на записи базы знаний.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "qdrant",
+    "name": "Qdrant",
+    "definition": "Qdrant — векторная база данных, индексирующая числовые представления документов.",
+    "example": "Пример: Qdrant ищет похожие эмбеддинги IT-терминов.",
+    "tags": "ai",
+    "source_url": "https://qdrant.tech/documentation/"
+  },
+  {
+    "slug": "rrf",
+    "name": "RRF",
+    "definition": "Reciprocal Rank Fusion объединяет несколько ранжированных списков по местам документов.",
+    "example": "Пример: результаты BM25 и векторов объединяются по рангу.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "few-shot",
+    "name": "Few-shot",
+    "definition": "Few-shot prompting включает несколько примеров ожидаемого поведения в инструкцию модели.",
+    "example": "Пример: Critic получает образцы оценок качества.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "llm-as-a-judge",
+    "name": "LLM-as-a-Judge",
+    "definition": "LLM-as-a-Judge использует языковую модель для оценки качества другого ответа.",
+    "example": "Пример: Critic оценивает правильность объяснения.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "hitl",
+    "name": "HITL",
+    "definition": "Human-in-the-Loop включает человека в цикл принятия решения системой.",
+    "example": "Пример: редактор подтверждает исправление низко оценённого ответа.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "active-learning",
+    "name": "Active Learning",
+    "definition": "Active learning выбирает примеры для ручной разметки, чтобы улучшать систему.",
+    "example": "Пример: в очередь отправляются ответы с низкой оценкой.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "gallyutsinatsiya-llm",
+    "name": "Галлюцинация LLM",
+    "definition": "Галлюцинация модели — правдоподобное, но фактически неверное утверждение.",
+    "example": "Пример: модель выдумывает несуществующий параметр API.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "baseline",
+    "name": "Baseline",
+    "definition": "Baseline — исходный вариант модели, с которым сравнивают улучшения.",
+    "example": "Пример: ответы только Qwen сравнивают с Qwen + RAG.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "benchmark",
+    "name": "Бенчмарк",
+    "definition": "Бенчмарк — фиксированный набор задач и критериев для повторяемой оценки.",
+    "example": "Пример: 50 вопросов измеряют качество объяснений.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "metrika",
+    "name": "Метрика",
+    "definition": "Метрика — численная величина для оценки системы по определённому критерию.",
+    "example": "Пример: время ответа измеряется в секундах.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "latency",
+    "name": "Latency",
+    "definition": "Задержка — время между запросом и получением результата.",
+    "example": "Пример: ответ API пришёл за 2.3 секунды.",
+    "tags": "performance",
+    "source_url": ""
+  },
+  {
+    "slug": "throughput",
+    "name": "Throughput",
+    "definition": "Пропускная способность — число операций за единицу времени.",
+    "example": "Пример: API обрабатывает 20 запросов в секунду.",
+    "tags": "performance",
+    "source_url": ""
+  },
+  {
+    "slug": "skalirovanie",
+    "name": "Скалирование",
+    "definition": "Масштабирование — изменение ресурсов системы для обработки нагрузки.",
+    "example": "Пример: добавление воркера увеличивает скорость обработки очереди.",
+    "tags": "performance",
+    "source_url": ""
+  },
+  {
+    "slug": "rate-limiting",
+    "name": "Rate Limiting",
+    "definition": "Rate limiting ограничивает частоту запросов к сервису.",
+    "example": "Пример: API ограничивает входящие запросы.",
+    "tags": "security",
+    "source_url": ""
+  },
+  {
+    "slug": "normalizatsiya-dannykh",
+    "name": "Нормализация данных",
+    "definition": "Нормализация БД организует таблицы так, чтобы уменьшить избыточность и аномалии обновления.",
+    "example": "Пример: пользователей и их заказы хранят отдельно.",
+    "tags": "database",
+    "source_url": ""
+  },
+  {
+    "slug": "vektornaya-bd",
+    "name": "Векторная БД",
+    "definition": "Векторная БД индексирует эмбеддинги для поиска ближайших векторов.",
+    "example": "Пример: найти похожие определения через Qdrant.",
+    "tags": "ai",
+    "source_url": ""
+  },
+  {
+    "slug": "fonovaya-zadacha",
+    "name": "Фоновая задача",
+    "definition": "Фоновая задача выполняется независимо от HTTP-запроса.",
+    "example": "Пример: Celery перестраивает индекс после исправления термина.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "konfiguratsiya",
+    "name": "Конфигурация",
+    "definition": "Конфигурация — набор параметров приложения, определяющих его окружение и поведение.",
+    "example": "Пример: режим debug задаётся в .env.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "openapi",
+    "name": "OpenAPI",
+    "definition": "OpenAPI — спецификация описания HTTP API, из которой можно сгенерировать документацию.",
+    "example": "Пример: Swagger UI показывает маршруты FastAPI.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "swagger-ui",
+    "name": "Swagger UI",
+    "definition": "Swagger UI — веб-интерфейс интерактивной документации OpenAPI.",
+    "example": "Пример: пользователь отправляет тестовый POST прямо из браузера.",
+    "tags": "web",
+    "source_url": ""
+  },
+  {
+    "slug": "obrabotka-isklyucheniy",
+    "name": "Обработка исключений",
+    "definition": "Обработка исключений превращает ошибки выполнения в контролируемые действия или ответы.",
+    "example": "Пример: ошибку недоступной модели превращают в HTTP 502.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "idempotentnost",
+    "name": "Идемпотентность",
+    "definition": "Идемпотентная операция при повторном выполнении имеет тот же итоговый эффект.",
+    "example": "Пример: повторный импорт не создаёт дубль термина.",
+    "tags": "backend",
+    "source_url": ""
+  },
+  {
+    "slug": "rollback",
+    "name": "Rollback",
+    "definition": "Откат восстанавливает предыдущее состояние при неудачной операции.",
+    "example": "Пример: Supervisor отклоняет ухудшенную редакцию.",
+    "tags": "backend",
+    "source_url": ""
+  }
+]
